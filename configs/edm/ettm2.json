@@ -1,0 +1,72 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "ETTm2.csv",
+    "data": "ETTm2",
+    "features": "M",
+    "alter": 0,
+    "exv_use": 1,
+    "pe": 1,
+    "revin": 1,
+    "d_layers": 2,
+    "r_ema": 0.998,
+    "dim_conv": [16, 16],
+    "dial_conv": [2, 1],
+    "layer_conv": 4,
+    "alpha_freq": 0.0,
+    "beta_jacob": 0.9,
+    "patience": 2,
+    "curr_epoch": 0,
+    "train_epochs": 10,
+    "batch_size": 128,
+    "learning_rate": 0.002,
+    "data_subdir": "ETT-small",
+    "model": "FCIG",
+    "encoder_norm": "window_groupnorm",
+    "encoder_width_factor": 2,
+    "fore_activation": "gelu",
+    "mid_encoder": "factorized_linear",
+    "mid_head": "residual_rms",
+    "mid_head_depth": 1,
+    "cross_block_skip": true,
+    "koopman_stride": [4, 4],
+    "use_rollout_decoder": false,
+    "compress": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "48": {
+      "seq_len": 96,
+      "pred_len": 48,
+      "kernel_conv": [3, 7],
+      "d_ff": 64,
+      "gamma": 0.9,
+      "dropout": 0.0
+    },
+    "96": {
+      "seq_len": 192,
+      "pred_len": 96,
+      "kernel_conv": [3, 7],
+      "d_ff": 64,
+      "gamma": 0.9,
+      "dropout": 0.0
+    },
+    "144": {
+      "seq_len": 288,
+      "pred_len": 144,
+      "kernel_conv": [7, 12],
+      "d_ff": 256,
+      "gamma": 0.3,
+      "dropout": 0.5
+    },
+    "192": {
+      "seq_len": 384,
+      "pred_len": 192,
+      "kernel_conv": [7, 12],
+      "d_ff": 256,
+      "gamma": 0.3,
+      "dropout": 0.5
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "ETTh1.csv",
+    "data": "ETTh1",
+    "features": "M",
+    "alter": 0,
+    "exv_use": 1,
+    "pe": 1,
+    "revin": 1,
+    "d_layers": 2,
+    "r_ema": 0.996,
+    "dim_conv": [64, 64],
+    "dial_conv": [2, 1],
+    "layer_conv": 4,
+    "alpha_freq": 0.0,
+    "d_ff": 128,
+    "gamma": 0.9,
+    "patience": 3,
+    "curr_epoch": 0,
+    "train_epochs": 20,
+    "batch_size": 128,
+    "data_subdir": "ETT-small",
+    "model": "FCIG",
+    "encoder_norm": "channel_layernorm",
+    "encoder_width_factor": 1,
+    "fore_activation": "tanh",
+    "mid_encoder": "linear",
+    "mid_head": "plain",
+    "mid_head_depth": 1,
+    "cross_block_skip": false,
+    "koopman_stride": [1, 1],
+    "use_rollout_decoder": false,
+    "compress": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "48": {
+      "seq_len": 96,
+      "pred_len": 48,
+      "kernel_conv": [3, 32],
+      "beta_jacob": 0.7,
+      "dropout": 0.0,
+      "learning_rate": 0.001
+    },
+    "96": {
+      "seq_len": 192,
+      "pred_len": 96,
+      "kernel_conv": [3, 32],
+      "beta_jacob": 0.7,
+      "dropout": 0.0,
+      "learning_rate": 0.001
+    },
+    "144": {
+      "seq_len": 288,
+      "pred_len": 144,
+      "kernel_conv": [3, 5],
+      "beta_jacob": 0.8,
+      "dropout": 0.1,
+      "learning_rate": 0.002
+    },
+    "192": {
+      "seq_len": 384,
+      "pred_len": 192,
+      "kernel_conv": [3, 5],
+      "beta_jacob": 0.8,
+      "dropout": 0.1,
+      "learning_rate": 0.002
+    }
+  }
+}

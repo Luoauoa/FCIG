@@ -1,0 +1,4 @@
+[
+  {"file":"lorenz/lorenz63.npz","series_shape":[50000,3],"series_dtype":"float32","series_sha256":"4b3aa913738c381b46cc563c0a9dca880e1065790116129f1a307661dce6c006"},
+  {"file":"vander/vander.npz","series_shape":[10000,2],"series_dtype":"float32","series_sha256":"7d49ae1f2cf887058cfe6f8ccfb821cd9bb7529376ef5e15a71fb8c4138de584"}
+]

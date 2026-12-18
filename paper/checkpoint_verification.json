@@ -1,0 +1,226 @@
+[
+  {
+    "dataset": "ETTh1",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "b6bf08c92bd12e6fb5167aec1591f87585183b2a2e5e53107206b5c9e0213920",
+    "reference_mse": 0.341585636138916,
+    "reference_mae": 0.37487325072288513
+  },
+  {
+    "dataset": "ETTh1",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "094dd7a588f03539130cfc198f9b50408ee42fb9fe261eacbcbdd1f41fcf563d",
+    "reference_mse": 0.3804185092449188,
+    "reference_mae": 0.39834246039390564
+  },
+  {
+    "dataset": "ETTh1",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "7322527a52416106f1f970356f418b93e9ef58ca543996625687c661995e4e92",
+    "reference_mse": 0.39613077044487,
+    "reference_mae": 0.4089340567588806
+  },
+  {
+    "dataset": "ETTh1",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "26e49b786f74b845682f26b296c324de800efb1f977dd2a9443cd1a19b249ad0",
+    "reference_mse": 0.4047282040119171,
+    "reference_mae": 0.42928194999694824
+  },
+  {
+    "dataset": "ETTh2",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "aae79caf8cad8fc1401c479c19b95519937a21e5aad5d57db7bf75f743e0de3a",
+    "reference_mse": 0.2551375925540924,
+    "reference_mae": 0.32221874594688416
+  },
+  {
+    "dataset": "ETTh2",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "0f7d1f885d8caea94506fa69dd8fa111b9ecd2d8d23a830b3b08f46a0801d7d3",
+    "reference_mse": 0.3098171055316925,
+    "reference_mae": 0.3625791370868683
+  },
+  {
+    "dataset": "ETTh2",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "0dad231af407b958d4374adcaac52b3cc8ed96e676511af7b671e78af7c5d27b",
+    "reference_mse": 0.3295135498046875,
+    "reference_mae": 0.38177305459976196
+  },
+  {
+    "dataset": "ETTh2",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "c31b06a005e772b790052f5a929cbd6b1893c508352f50e48ba8e028e6a61c90",
+    "reference_mse": 0.3574930727481842,
+    "reference_mae": 0.4025171101093292
+  },
+  {
+    "dataset": "ETTm1",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "2b4d8f7e324ebdeacd17f688b56004bdc82970fdccbb900749cab410b6c5d0e0",
+    "reference_mse": 0.26676109433174133,
+    "reference_mae": 0.32098931074142456
+  },
+  {
+    "dataset": "ETTm1",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "b3df005e9197ac215498ade35c45063da772111a321c73a686f99eb284ff2478",
+    "reference_mse": 0.3104551136493683,
+    "reference_mae": 0.3487720191478729
+  },
+  {
+    "dataset": "ETTm1",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "551fb9f97efa190e3b82a202a4db7b079420ec8472c6402cf1ec8251804154a2",
+    "reference_mse": 0.336244136095047,
+    "reference_mae": 0.3685464859008789
+  },
+  {
+    "dataset": "ETTm1",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "13f62eca3966f51984b7c755fe47384ca6fca12f74194c778110b595188f26af",
+    "reference_mse": 0.39549681544303894,
+    "reference_mae": 0.4013988971710205
+  },
+  {
+    "dataset": "ETTm2",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "3e65accefca69251c84cfb3ca8e5b1a371121cd6b22dd52cef4e6e2f50d2882d",
+    "reference_mse": 0.15630842745304108,
+    "reference_mae": 0.24014607071876526
+  },
+  {
+    "dataset": "ETTm2",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "844d4f92cbcd92d523aad895c10a39567c6290070009822ff4a9198032c0ef47",
+    "reference_mse": 0.21266524493694305,
+    "reference_mae": 0.2800287902355194
+  },
+  {
+    "dataset": "ETTm2",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "6fe81985f726fd0654d920ba0ca2c32319c4bb6a05c5e10882101cba193481a0",
+    "reference_mse": 0.2589569389820099,
+    "reference_mae": 0.3130256235599518
+  },
+  {
+    "dataset": "ETTm2",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "4955c0b9daf3588e8e6af9c89233d51e13425d7ddad96de42e391a36e60a2b4f",
+    "reference_mse": 0.33845388889312744,
+    "reference_mae": 0.36823171377182007
+  },
+  {
+    "dataset": "Weather",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "5b43c92ab60bbb6cba2b512b8a2ee3c67c1080e40a99d96110bdbc7d89032486",
+    "reference_mse": 0.1352996826171875,
+    "reference_mae": 0.1763281226158142
+  },
+  {
+    "dataset": "Weather",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "1e9e6c76486b1f1428acff45ae206b44a5693ea5bab2f4b2c50355c4f07563f4",
+    "reference_mse": 0.17930369079113007,
+    "reference_mae": 0.21964207291603088
+  },
+  {
+    "dataset": "Weather",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "243b681027926d3c6ab662870570980e0d1303a187fd1f5c88c92ec1d99ce3c2",
+    "reference_mse": 0.22974959015846252,
+    "reference_mae": 0.2627372741699219
+  },
+  {
+    "dataset": "Weather",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "a543b9714b3edc32002a77811bfaffda20fb39047de5c265feeea43b93ceca6d",
+    "reference_mse": 0.2985267639160156,
+    "reference_mae": 0.3133593499660492
+  },
+  {
+    "dataset": "Traffic",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "e5054344f79f28d680ebc117f0c990dfd2e196b599df6c6d6e25de7ea83acfcd",
+    "reference_mse": 0.34143543243408203,
+    "reference_mae": 0.22776927053928375
+  },
+  {
+    "dataset": "Traffic",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "2e6cfc75e9913ba23da83005d6ac3cbaa57cdf0884f3c4a0ebad3c8859f32251",
+    "reference_mse": 0.3640403747558594,
+    "reference_mae": 0.24290482699871063
+  },
+  {
+    "dataset": "Traffic",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "5e1a732fa1e774a08e757a74fa9d8c1d61426b7ab8f3853e2c30d47b651e8794",
+    "reference_mse": 0.3752186596393585,
+    "reference_mae": 0.25017982721328735
+  },
+  {
+    "dataset": "Traffic",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "04b7f32464c62801d2ad24292743865d4a6d3f963afe7f6b5ef809900befc1c4",
+    "reference_mse": 0.4127565622329712,
+    "reference_mae": 0.26917576789855957
+  },
+  {
+    "dataset": "Electricity",
+    "horizon": 96,
+    "seed": 2021,
+    "checkpoint_sha256": "641860fe121b8a264307e6dd2f649d9bae25bb36b8545c0fc2a37d6313b3ff45",
+    "reference_mse": 0.12026096880435944,
+    "reference_mae": 0.21228796243667603
+  },
+  {
+    "dataset": "Electricity",
+    "horizon": 192,
+    "seed": 2021,
+    "checkpoint_sha256": "49ed7990ab7ff5a5ec09ec2b435148971a259f2dc65f6cb9e99287848bbd7546",
+    "reference_mse": 0.13768954575061798,
+    "reference_mae": 0.22902320325374603
+  },
+  {
+    "dataset": "Electricity",
+    "horizon": 336,
+    "seed": 2021,
+    "checkpoint_sha256": "95bfed753371b63e3e1d56ec1e906fe3a32d307bf1553e6cbd214b400ddb57f6",
+    "reference_mse": 0.15045265853405,
+    "reference_mae": 0.24393583834171295
+  },
+  {
+    "dataset": "Electricity",
+    "horizon": 720,
+    "seed": 2021,
+    "checkpoint_sha256": "1df72cd9a5d1755391cb5107ab8f009ddfd75bc5bd3eeb069508a87608d46386",
+    "reference_mse": 0.16959942877292633,
+    "reference_mae": 0.264741986989975
+  }
+]

@@ -1,0 +1,8 @@
+dataset,mse,mae
+ETTh1,0.381,0.403
+ETTh2,0.313,0.367
+ETTm1,0.327,0.360
+ETTm2,0.242,0.300
+Weather,0.211,0.243
+Electricity,0.145,0.237
+Traffic,0.373,0.248

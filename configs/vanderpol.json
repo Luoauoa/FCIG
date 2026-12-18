@@ -1,0 +1,58 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "vander.npz",
+    "data": "Vander",
+    "features": "M",
+    "exv_use": 0,
+    "pe": 1,
+    "revin": 1,
+    "d_layers": 1,
+    "dim_conv": [
+      128,
+      128
+    ],
+    "kernel_conv": [
+      5,
+      7
+    ],
+    "dial_conv": [
+      2,
+      1
+    ],
+    "layer_conv": 4,
+    "seq_len": 1024,
+    "r_ema": 0.996,
+    "alpha_freq": 0.3,
+    "beta_jacob": 0.1,
+    "d_ff": 2048,
+    "gamma": 0.9,
+    "dropout": 0.1,
+    "patience": 3,
+    "train_epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.0006,
+    "data_subdir": "vander",
+    "model": "FCIG",
+    "encoder_norm": "window_groupnorm",
+    "encoder_width_factor": 2,
+    "fore_activation": "gelu",
+    "mid_encoder": "nonlinear",
+    "mid_head": "residual_rms",
+    "mid_head_depth": 2,
+    "cross_block_skip": true,
+    "koopman_stride": [
+      1,
+      1
+    ],
+    "use_rollout_decoder": true,
+    "compress": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "336": {
+      "pred_len": 336
+    }
+  }
+}

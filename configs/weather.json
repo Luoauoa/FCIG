@@ -1,0 +1,72 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "weather.csv",
+    "data": "custom",
+    "features": "M",
+    "revin": 1,
+    "pe": 1,
+    "alter": 0,
+    "d_layers": 2,
+    "seq_len": 720,
+    "dim_conv": [64, 64],
+    "kernel_conv": [12, 16],
+    "dial_conv": [2, 1],
+    "layer_conv": 4,
+    "beta_jacob": 0.9,
+    "curr_epoch": 0,
+    "train_epochs": 15,
+    "patience": 2,
+    "gamma": 0.6,
+    "batch_size": 64,
+    "data_subdir": "weather",
+    "model": "FCIG",
+    "encoder_norm": "window_groupnorm",
+    "encoder_width_factor": 1,
+    "fore_activation": "tanh",
+    "mid_encoder": "linear",
+    "mid_head": "residual_rms",
+    "mid_head_depth": 1,
+    "cross_block_skip": false,
+    "koopman_stride": [4, 6],
+    "use_rollout_decoder": false,
+    "compress": 0,
+    "exv_use": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "96": {
+      "pred_len": 96,
+      "r_ema": 0.996,
+      "d_ff": 64,
+      "alpha_freq": 0.5,
+      "dropout": 0.0,
+      "learning_rate": 0.0005
+    },
+    "192": {
+      "pred_len": 192,
+      "r_ema": 0.996,
+      "d_ff": 64,
+      "alpha_freq": 0.1,
+      "dropout": 0.0,
+      "learning_rate": 0.0006
+    },
+    "336": {
+      "pred_len": 336,
+      "r_ema": 0.996,
+      "d_ff": 64,
+      "alpha_freq": 0.1,
+      "dropout": 0.0,
+      "learning_rate": 0.0006
+    },
+    "720": {
+      "pred_len": 720,
+      "r_ema": 0.998,
+      "d_ff": 512,
+      "alpha_freq": 0.1,
+      "dropout": 0.1,
+      "learning_rate": 0.0005
+    }
+  }
+}

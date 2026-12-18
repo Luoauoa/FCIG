@@ -1,0 +1,94 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "lorenz63.npz",
+    "data": "Lorenz63",
+    "features": "M",
+    "exv_use": 0,
+    "pe": 1,
+    "seq_len": 192,
+    "r_ema": 0.998,
+    "dim_conv": [
+      128,
+      128
+    ],
+    "dial_conv": [
+      2,
+      1
+    ],
+    "layer_conv": 4,
+    "beta_jacob": 0.1,
+    "gamma": 0.9,
+    "dropout": 0.5,
+    "patience": 3,
+    "batch_size": 128,
+    "learning_rate": 0.0006,
+    "data_subdir": "lorenz",
+    "model": "FCIG",
+    "encoder_norm": "window_groupnorm",
+    "encoder_width_factor": 2,
+    "fore_activation": "gelu",
+    "mid_encoder": "nonlinear",
+    "mid_head": "residual_rms",
+    "mid_head_depth": 2,
+    "cross_block_skip": true,
+    "koopman_stride": [
+      1,
+      1
+    ],
+    "use_rollout_decoder": true,
+    "compress": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "96": {
+      "pred_len": 96,
+      "revin": 1,
+      "d_layers": 1,
+      "kernel_conv": [
+        5,
+        7
+      ],
+      "alpha_freq": 0.3,
+      "d_ff": 2048,
+      "train_epochs": 15
+    },
+    "192": {
+      "pred_len": 192,
+      "revin": 1,
+      "d_layers": 1,
+      "kernel_conv": [
+        5,
+        7
+      ],
+      "alpha_freq": 0.3,
+      "d_ff": 2048,
+      "train_epochs": 15
+    },
+    "336": {
+      "pred_len": 336,
+      "revin": 0,
+      "d_layers": 1,
+      "kernel_conv": [
+        3,
+        3
+      ],
+      "alpha_freq": 0.1,
+      "d_ff": 1024,
+      "train_epochs": 50
+    },
+    "720": {
+      "pred_len": 720,
+      "revin": 0,
+      "d_layers": 3,
+      "kernel_conv": [
+        3,
+        3
+      ],
+      "alpha_freq": 0.1,
+      "d_ff": 1024,
+      "train_epochs": 15
+    }
+  }
+}

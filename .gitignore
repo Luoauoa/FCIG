@@ -1,0 +1,38 @@
+# Local runs and private verification material
+outputs/
+logs/
+checkpoints/
+results/
+.verification/
+
+# Data and trained weights
+data/
+dataset/
+datasets/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+FCIG_*_checkpoints.zip
+*.npy
+*.npz
+
+# Python and compiler caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
+*.egg-info/
+torch_compile_debug/
+torchinductor_*/
+.triton/
+
+# Editor / operating-system files
+.DS_Store
+._*
+.idea/
+.vscode/

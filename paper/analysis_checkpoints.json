@@ -1,0 +1,46 @@
+[
+  {
+    "path": "checkpoints/analysis/lorenz63/96.pth",
+    "sha256": "df4bb3cc80cca9a2b236f2d08aee7bd7cef452ad2317b475f5bb85a939bc09b0"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/alternating_epoch10.pth",
+    "sha256": "d42be3f1f74e45ec2b0cd0c5d8a0b07773ec849436c92728a693b2b6765a2a25"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/epoch0.pth",
+    "sha256": "3d0ad15ef7fb542251bd020b74800e5d00c9563c76ad8287c258a1c6e9d99685"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/epoch1.pth",
+    "sha256": "e69ee830e2b4b7cdb4bdf25e84d0466134e6adaf495686a3d1e815addb082e43"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/epoch5.pth",
+    "sha256": "dbc7a559748c11809503424bce103191ce42bcec2ee563173c73e89c93626c40"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/koopman_epoch10.pth",
+    "sha256": "82d6d5167a4a9f283b8da7146fc059aac2079afb589907b007843d3cf4975f9b"
+  },
+  {
+    "path": "checkpoints/analysis/traffic/representation_epoch10.pth",
+    "sha256": "a3393d3960decbb91468b77501d9d87a3bda0a3b5b0cc52ebe8042c6364b118e"
+  },
+  {
+    "path": "checkpoints/analysis/vanderpol/336.pth",
+    "sha256": "d782639a6ecbb95756eb220d6abcd5a3749b0bd977554a066e4d693b684378f7"
+  },
+  {
+    "path": "checkpoints/analysis/weather/full.pth",
+    "sha256": "d05904a9991f329b048dac568b0572d410b8e7dec094d60a7920d38960256a9c"
+  },
+  {
+    "path": "checkpoints/analysis/weather/no_dyn.pth",
+    "sha256": "75c827e56eee5b23a18d563e130134652e5a0df66b5d94cbe567a7c9caf2a15d"
+  },
+  {
+    "path": "checkpoints/analysis/weather/no_kar.pth",
+    "sha256": "672f4112db97052a8725ea46f416e18bf15403f8c32dc7d30d0156acc69be31e"
+  }
+]

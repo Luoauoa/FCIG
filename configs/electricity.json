@@ -1,0 +1,66 @@
+{
+  "common": {
+    "random_seed": 2021,
+    "data_path": "electricity.csv",
+    "data": "custom",
+    "features": "M",
+    "alter": 1,
+    "exv_use": 1,
+    "d_layers": 2,
+    "pe": 1,
+    "seq_len": 512,
+    "r_ema": 0.999,
+    "d_ff": 1024,
+    "dim_conv": [12, 12],
+    "kernel_conv": [1, 5],
+    "dial_conv": [1, 1],
+    "layer_conv": 2,
+    "alpha_freq": 0.7,
+    "beta_jacob": 0.9,
+    "dropout": 0.1,
+    "patience": 3,
+    "gamma": 0.9,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "data_subdir": "electricity",
+    "model": "FCIG",
+    "encoder_norm": "window_groupnorm",
+    "encoder_width_factor": 2,
+    "fore_activation": "gelu",
+    "mid_encoder": "factorized_linear",
+    "mid_head": "residual_rms",
+    "mid_head_depth": 1,
+    "cross_block_skip": true,
+    "koopman_stride": [4, 4],
+    "use_rollout_decoder": false,
+    "compress": 0,
+    "koopman_loss_weight": 0.05,
+    "rollout_mode": "direct"
+  },
+  "horizons": {
+    "96": {
+      "revin": 0,
+      "pred_len": 96,
+      "curr_epoch": 10,
+      "train_epochs": 10
+    },
+    "192": {
+      "revin": 1,
+      "pred_len": 192,
+      "curr_epoch": 10,
+      "train_epochs": 10
+    },
+    "336": {
+      "revin": 1,
+      "pred_len": 336,
+      "curr_epoch": 5,
+      "train_epochs": 10
+    },
+    "720": {
+      "revin": 1,
+      "pred_len": 720,
+      "curr_epoch": 5,
+      "train_epochs": 20
+    }
+  }
+}
