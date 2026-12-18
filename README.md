@@ -11,7 +11,7 @@ pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
 
-Use the [benchmark datasets](https://huggingface.co/datasets/thuml/Time-Series-Library/tree/2b66e59ee19dac8f6f19fb5d4997f289fdfea357) in `../dataset/` (subdirectories `ETT-small`, `weather`, `electricity`, and `traffic`), or set `DATA_ROOT` to your dataset directory.
+Use the [benchmark datasets](https://huggingface.co/datasets/thuml/Time-Series-Library/tree/2b66e59ee19dac8f6f19fb5d4997f289fdfea357) in `../dataset/` (subdirectories `ETT-small`, `weather`, `electricity`, and `traffic`), or set `DATA_ROOT` for the Bash scripts (`--data-root` for `run.py`).
 
 ## Forecasting
 
