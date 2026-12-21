@@ -1,6 +1,6 @@
 # FCIG: Learning to Forecast on Convolution-Induced Geometry
 
-Official implementation of FCIG. We learn convolutional delay coordinates for direct forecasting, with Koopman autoregressive regularization (KAR) encouraging structured temporal evolution. The learned coordinates can be examined through phase-space geometry and frequency analysis.
+Official implementation of FCIG. We learn convolutional delay coordinates for direct forecasting, with Koopman autoregressive regularization (KAR) encouraging structured temporal evolution. The learned coordinates can be examined through linear projections on phase-space geometry and frequency analysis.
 
 ## Installation
 
