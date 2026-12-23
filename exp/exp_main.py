@@ -22,8 +22,7 @@ class Exp_Main(Exp_Basic):
         _, self.train_loader = self._get_data(flag='train')
         self.vali_data, self.vali_loader = self._get_data(flag='val')
         self.test_data, self.test_loader = self._get_data(flag='test')
-        # Preserve the original pre-model batch draw and profiling forward:
-        # changing their order changes initialization/training RNG consumption.
+        # The first batch draw and profiling forward affect the RNG state.
         batch_x0, _, batch_x_mark0, _ = next(iter(self.train_loader))
         B, T, V = batch_x0.shape
         L = 1

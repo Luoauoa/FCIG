@@ -61,10 +61,9 @@ def summarize(datasets, output, table, references):
         for horizon in HORIZONS:
             run_dir = output / dataset / str(horizon)
             path = run_dir / 'eval' / 'metrics.json'
-            # Accept evaluation-only output folders from the earlier layout.
-            legacy_eval = ((run_dir / 'evaluation_config.json').is_file()
-                           and not (run_dir / 'resolved_config.json').exists())
-            if not path.exists() and legacy_eval:
+            standalone_eval = ((run_dir / 'evaluation_config.json').is_file()
+                               and not (run_dir / 'resolved_config.json').exists())
+            if not path.exists() and standalone_eval:
                 path = run_dir / 'metrics.json'
             measured = json.loads(path.read_text())
             metrics.append(measured)

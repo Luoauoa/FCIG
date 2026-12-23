@@ -1,4 +1,4 @@
-"""Collect saved run metrics into a compact CSV; no runs are selected by error."""
+"""Collect saved run metrics into a CSV."""
 import argparse
 import csv
 import json
@@ -16,7 +16,7 @@ def main():
         train_config = path.parent / 'resolved_config.json'
         eval_config = path.parent / 'evaluation_config.json'
         if train_config.exists() and eval_config.exists():
-            print(f'Skipping ambiguous legacy output: {path.parent}', file=sys.stderr)
+            print(f'Skipping directory with multiple run configurations: {path.parent}', file=sys.stderr)
             continue
         config_path = train_config if train_config.exists() else eval_config
         if not config_path.exists():

@@ -32,7 +32,6 @@ class EarlyStopping:
             print(f'Validation loss decreased ({self.val_loss_min:.6f} --> {val_loss:.6f}).  Saving model ...')
         model_to_save = model._orig_mod if hasattr(model, '_orig_mod') else model
         torch.save(model_to_save.state_dict(), path + '/' + 'checkpoint.pth')
-        # torch.save(model.state_dict(), path + '/' + 'checkpoint.pth')
         self.val_loss_min = val_loss
 
 

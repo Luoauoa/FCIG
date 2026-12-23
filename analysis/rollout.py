@@ -57,8 +57,7 @@ def compute_rollout(model, dataset, seq_len, steps, block, variate, smooth=5, ro
         z = z.mean(axis=2) if variate is None else z[:, :, variate]
         coords.append(np.stack([moving_average(window, smooth) for window in z]))
     mu, basis, ratio = fit_pca(coords[0].reshape(-1, coords[0].shape[-1]))
-    # The paper shows the first 336 steps of the longer diagnostic rollout;
-    # both curves use the basis fitted on its complete ground-truth trajectories.
+    # Fit the shared basis on the full rollout, then plot its prefix.
     projected = [((z - mu) @ basis.T)[:, :steps-smooth+1] for z in coords]
     true, pred = true[:, :steps], pred[:, :steps]
     metrics = dict(mse=float(np.mean((pred-true)**2)), mae=float(np.mean(np.abs(pred-true))))

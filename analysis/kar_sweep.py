@@ -74,7 +74,7 @@ def draw(rows, output):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--results', type=Path, help='Fresh outputs from scripts/kar_sweep.sh; default: archival reference')
+    parser.add_argument('--results', type=Path, help='Outputs from scripts/kar_sweep.sh; defaults to paper/kar_sweep.csv')
     parser.add_argument('--output', type=Path, default=Path('outputs/kar_sweep/kar_sensitivity.pdf'))
     args=parser.parse_args()
     if args.results:

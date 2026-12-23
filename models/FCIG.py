@@ -1,9 +1,5 @@
-"""FCIG with explicit choices for the components used in the paper.
-
-Inputs use [batch, time, variate]; block states use [batch * variate,
-coordinate, time]. Dataset configurations select components without separate
-model implementations. Module names and construction order retain checkpoint
-and random-initialization compatibility with the research implementation.
+"""FCIG. Inputs have shape [batch, time, variate] and block states have
+shape [batch * variate, coordinate, time].
 """
 
 import torch
@@ -78,7 +74,7 @@ class Decoder(nn.Module):
         self.d_inputs = d_inputs
         self.pred_len = d_pred
         self.pe = pe
-        # Retained even when disabled: its initialization affects the RNG state.
+        # Initialize position embeddings in every configuration for reproducibility.
         W_pos = torch.empty((d_inputs[0], d_inputs[-1]))
         nn.init.uniform_(W_pos, -0.02, 0.02)
         self.embedding = nn.Parameter(W_pos)
@@ -160,11 +156,7 @@ class DecoderBlock(nn.Module):
 
 
 class CausalConv1d(nn.Module):
-    """Left-replicated, unit-dilation convolution used by the MidBlock.
-
-    The original MidBlock did not apply its second dilation argument; paper
-    reproduction therefore uses dilation 1 explicitly.
-    """
+    """Causal convolution with left replication padding and unit dilation."""
     def __init__(self, in_channels, out_channels, kernel_size):
         super().__init__()
         self.pad_size = kernel_size - 1
@@ -196,7 +188,7 @@ class ResidualCausalBlock(nn.Module):
         if self.norm_type == 'channel_layernorm':
             out = self.norm(out.transpose(-1, -2)).transpose(-1, -2)
         else:
-            # This variant normalizes across channels AND the observed window.
+            # Normalize across channels and the observed window.
             out = self.norm(out)
         return out + x
 
@@ -225,11 +217,7 @@ class CausalConv1dStack(nn.Module):
 
 
 def _koopman_loss(z, matrix, train_physics, stride):
-    """One- and two-step KAR, preserving the original detach semantics.
-
-    Operator phases detach the target states only. The training loop controls
-    which parameters are updated; this function does not freeze the encoder.
-    """
+    """One- and two-step KAR with detached targets or a detached operator."""
     z = z[:, :, ::stride]
     z_t, z_n, z_nn = z[:, :, :-1], z[:, :, 1:], z[:, :, 2:]
     if train_physics:
@@ -272,7 +260,6 @@ class ForeBlock(nn.Module):
             width_factor,
         )
         if width_factor == 2:
-            # Kept for module compatibility; the paper ForeBlock does not use it.
             self.norm = nn.RMSNorm(d_ff, elementwise_affine=False)
         self.w_koop = nn.Parameter(torch.empty(self.R, self.R))
         nn.init.orthogonal_(self.w_koop)
@@ -293,7 +280,7 @@ class ForeBlock(nn.Module):
         self.head = nn.Linear(d_ff, d_out)
         self.w_r = nn.Linear(self.R, 1, bias=False)
         if self.use_rollout_decoder:
-            # Also retained in direct mode for original initialization parity.
+            # Initialize the rollout decoder in both decoder modes.
             self.rollout_decoder = nn.Sequential(
                 nn.Conv1d(self.R, self.R, kernel_size=1), nn.GELU(),
                 nn.Conv1d(self.R, 1, kernel_size=1),
@@ -340,8 +327,7 @@ class ForeBlock(nn.Module):
         direct_output = self.w_r(prediction.transpose(-2, -1)).view(b, -1, self.d_out)
         output = rollout_output if self.rollout_mode == 'rollout' else direct_output
         if return_latent:
-            # Historical analysis uses the expanded states for compressed models.
-            # KAR itself is computed on x_lat, before this expansion.
+            # Export expanded coordinates. KAR is computed on x_lat.
             v_out = x_.shape[0] // b
             latent = {
                 'koopman_state': x_.view(b, v_out, self.R, t),
@@ -376,7 +362,7 @@ class MidBlock(nn.Module):
 
         if self.mid_encoder == 'linear':
             conv = CausalConv1d(1, self.r, self.dim)
-            # Preserve original checkpoint keys for both single-conv variants.
+            # Match the checkpoint module names.
             self.conv = conv if self.mid_head == 'plain' else nn.Sequential(conv)
         elif self.mid_encoder in ('factorized_linear', 'nonlinear'):
             layers = [CausalConv1d(1, self.r * 2, self.dim)]

@@ -19,7 +19,6 @@ class RevIN(nn.Module):
         if self.affine:
             self._init_params()
         if self.num_t is not None:
-            # pass
             self._init_params2()
     
 
@@ -47,7 +46,6 @@ class RevIN(nn.Module):
             self.last = x[:,-1,:].unsqueeze(1)
         else:
             self.mean = torch.mean(x, dim=dim2reduce, keepdim=True).detach()
-        # self.stdev = torch.std(x, dim=dim2reduce, keepdim=True, unbiased=False).detach()
         self.stdev = torch.std(x, dim=dim2reduce, keepdim=True, unbiased=True).detach()
 
     def _normalize(self, x):

@@ -60,12 +60,12 @@ def load_config(config, horizon, seed=2021, data_root='../dataset', output_dir=N
     # Include T so LTSF and EDM runs with the same dataset/H cannot collide.
     run_name = f'T{values["seq_len"]}_H{horizon}_seed{seed}'
     values['output_dir'] = str(Path(output_dir or f'outputs/{config.stem}/{run_name}').expanduser().resolve())
-    # Analysis is deliberately opt-in even when original scripts enabled it.
+    # Enable optional analysis with CLI flags.
     values['eval_geometry'] = 0
     values['save_test_arrays'] = 0
     values['plot'] = False
     if values['label_len'] != 0:
-        raise ValueError('The released direct-output training protocol requires label_len=0.')
+        raise ValueError('Direct forecasting requires label_len=0.')
     return argparse.Namespace(**values)
 
 
@@ -97,8 +97,8 @@ def main():
     parser.add_argument('--mode', choices=['train', 'eval'], default='train')
     parser.add_argument('--checkpoint', help='State dict for --mode eval; defaults to output-dir/checkpoint.pth')
     parser.add_argument('--gpu', type=int, default=0, help='CUDA device index within CUDA_VISIBLE_DEVICES')
-    parser.add_argument('--cpu', action='store_true', help='CPU debugging; paper training uses CUDA BF16')
-    parser.add_argument('--no-compile', action='store_true', help='Disable torch.compile for debugging/parity checks')
+    parser.add_argument('--cpu', action='store_true', help='Run on CPU')
+    parser.add_argument('--no-compile', action='store_true', help='Disable torch.compile')
     parser.add_argument('--num-workers', type=int)
     parser.add_argument('--save-arrays', action='store_true')
     parser.add_argument('--plot', action='store_true')
@@ -148,7 +148,7 @@ def main():
 
     args.use_gpu = bool(torch.cuda.is_available() and args.use_gpu)
     if not args.use_gpu and not cli.cpu:
-        parser.error('CUDA is unavailable; use --cpu for debugging.')
+        parser.error('CUDA is unavailable. Use --cpu to run on CPU.')
     os.environ['PYTHONHASHSEED'] = str(args.random_seed)
     random.seed(args.random_seed)
     torch.manual_seed(args.random_seed)

@@ -18,11 +18,7 @@ data_dict = {
 
 
 def data_provider(args, flag, pred_len=None, seed=None):
-    """Preserve the original benchmark loader order and dropped batches.
-
-    Benchmark validation shuffles and drops the incomplete final batch, as
-    training does. Test includes every window. The runner seeds the global RNG.
-    """
+    """Build shuffled, full batches for training and validation, and test all windows."""
     if flag not in ('train', 'val', 'test'):
         raise ValueError(f'Unsupported split: {flag}')
     if pred_len is None:

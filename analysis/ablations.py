@@ -80,7 +80,7 @@ def summarize(rows, keys):
 
 
 def aggregate(rows):
-    # Do not mix incomplete or differently sampled variants in a comparison.
+    # Validate matched horizons and seeds across variants.
     for dataset in [d for d in DATASETS if any(row['dataset'] == d for row in rows)]:
         settings = [{(r['seed'], r['horizon']) for r in rows
                      if r['dataset'] == dataset and r['variant'] == v} for v in VARIANTS]
